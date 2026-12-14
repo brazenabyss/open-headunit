@@ -381,7 +381,9 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
                     .setType(Control.Service.NavigationStatusService.ClusterType.ImageCodesOnly)
                     .build()
             }.build()
-            services.add(navigationStatus)
+            // EXPERIMENT: navigation status service is not advertised, to test whether this
+            // stops Android Auto from giving Google Maps the large split pane.
+            // services.add(navigationStatus)
 
             // Every type gets its own announced id. The phone looks its stored record up by
             // make/model/year and a hash of this id, and on a hit it stamps the stored vehicle type
