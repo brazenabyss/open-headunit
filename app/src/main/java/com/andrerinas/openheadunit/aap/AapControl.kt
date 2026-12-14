@@ -517,8 +517,10 @@ internal class AapControlService(
     private fun navigationFocusRequest(request: Control.NavFocusRequestNotification, channel: Int): Int {
         AppLog.i("Navigation Focus Request: %s", request.focusType)
 
+        // EXPERIMENT: answer with NATIVE focus (navigation stays on the phone) instead of
+        // PROJECTED, to test whether Google Maps stops taking the projected screen on resume.
         val response = Control.NavFocusNotification.newBuilder()
-                .setFocusType(Control.NavFocusType.NAV_FOCUS_PROJECTED)
+                .setFocusType(Control.NavFocusType.NAV_FOCUS_NATIVE)
                 .build()
 
         val msg = AapMessage(channel, Control.ControlMsgType.MESSAGE_NAV_FOCUS_NOTIFICATION_VALUE, response)
